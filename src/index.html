@@ -6,40 +6,39 @@
 <title>拔箭头</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none; }
-  html,body { width:100%; height:100%; overflow:hidden; background:#0b101a; color:#e8eef8;
+  html,body { width:100%; height:100%; overflow:hidden; background:#1b2236; color:#e8eef8;
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; touch-action:none; }
-  #wrap { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:clamp(14px,3vw,48px); padding:2vh 3vw; }
-  .side { width:clamp(150px,20vw,280px); display:flex; flex-direction:column; gap:clamp(10px,1.8vh,20px); }
+  #wrap { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:clamp(16px,3vw,54px); padding:2vh 3vw; }
+  .side { width:clamp(150px,18vw,260px); display:flex; flex-direction:column; gap:clamp(10px,1.8vh,20px); }
   .title { font-size:clamp(24px,3.2vw,42px); font-weight:700; letter-spacing:3px; color:#fff; line-height:1.15; }
   .sub { font-size:clamp(11px,1.1vw,15px); color:#7d91b0; letter-spacing:1px; }
-  .card { background:#141d2e; border:1px solid rgba(255,255,255,.09); border-radius:16px; padding:clamp(10px,1.6vh,18px) clamp(12px,1.4vw,20px); }
+  .card { background:#232c45; border:1px solid rgba(255,255,255,.09); border-radius:16px; padding:clamp(10px,1.6vh,18px) clamp(12px,1.4vw,20px); }
   .stat { display:flex; align-items:baseline; justify-content:space-between; padding:6px 0; font-size:clamp(12px,1.2vw,16px); color:#8ea4c4; }
   .stat b { color:#fff; font-size:clamp(18px,2.1vw,28px); font-variant-numeric:tabular-nums; }
-  .stat b.warn { color:#ff6b7a; }
   .stat b.good { color:#5ee08a; }
-  .hearts { font-size:clamp(18px,2vw,26px); letter-spacing:4px; color:#ff6b7a; }
-  .hearts .off { color:#39465e; }
-  .bar { height:8px; border-radius:8px; background:#26334a; overflow:hidden; margin-top:8px; }
+  .hearts { font-size:clamp(18px,2vw,26px); letter-spacing:4px; color:#ff5d6c; }
+  .hearts .off { color:#46526e; }
+  .bar { height:8px; border-radius:8px; background:#36415e; overflow:hidden; margin-top:8px; }
   .bar i { display:block; height:100%; width:100%; background:#4ea8ff; border-radius:8px; transition:width .12s linear; }
-  .bar i.urgent { background:#ff6b7a; }
+  .bar i.urgent { background:#ff5d6c; }
   .btn { pointer-events:auto; cursor:pointer; border:none; border-radius:14px; color:#fff; font-weight:600;
     font-size:clamp(14px,1.5vw,20px); padding:clamp(10px,1.6vh,16px) 12px; text-align:center;
-    background:#24334d; border:1px solid rgba(255,255,255,.1); transition:transform .08s,filter .12s; }
+    background:#2d3855; border:1px solid rgba(255,255,255,.12); transition:transform .08s,filter .12s; }
   .btn:active { transform:scale(.96); filter:brightness(1.2); }
   .btn.primary { background:#3a86ff; border-color:#5aa3ff; }
   .rules { font-size:clamp(11px,1.1vw,15px); color:#8ea4c4; line-height:1.9; }
   .rules b { color:#ffc857; }
   #boardWrap { position:relative; flex:none; }
-  #board { display:block; width:min(74vh,50vw); height:min(74vh,50vw); border-radius:20px;
-    background:#101725; border:1px solid rgba(255,255,255,.12); touch-action:none; }
+  #board { display:block; height:min(82vh,78vw); aspect-ratio:20 / 26; width:auto; border-radius:14px;
+    background:#2b334f; border:1px solid rgba(255,255,255,.1); touch-action:none; }
   #toast { position:absolute; top:14px; left:50%; transform:translateX(-50%); padding:8px 20px;
     border-radius:20px; background:rgba(58,134,255,.92); color:#fff; font-size:clamp(14px,1.6vw,20px);
     font-weight:600; opacity:0; pointer-events:none; transition:opacity .2s; white-space:nowrap; }
   #toast.show { opacity:1; }
   #overlay { position:absolute; inset:0; display:none; align-items:center; justify-content:center;
-    background:rgba(7,11,19,.78); z-index:10; }
+    background:rgba(12,16,28,.78); z-index:10; }
   #overlay.show { display:flex; }
-  #overlay .panel { background:#182337; border:1px solid rgba(255,255,255,.14); border-radius:20px;
+  #overlay .panel { background:#232c45; border:1px solid rgba(255,255,255,.14); border-radius:20px;
     padding:clamp(20px,3vh,36px) clamp(28px,4vw,54px); text-align:center; }
   #overlay h2 { font-size:clamp(26px,3.2vw,42px); margin-bottom:8px; }
   #overlay p { font-size:clamp(13px,1.4vw,18px); color:#8ea4c4; margin-bottom:20px; }
@@ -51,13 +50,13 @@
   <div class="side">
     <div>
       <div class="title">拔箭头</div>
-      <div class="sub">ARROW ESCAPE · 极简版</div>
+      <div class="sub">ARROW ESCAPE · 缠绕线条</div>
     </div>
     <div class="card">
       <div class="stat"><span>关卡</span><b id="lv">1</b></div>
-      <div class="stat"><span>剩余箭头</span><b id="left">0</b></div>
+      <div class="stat"><span>剩余线条</span><b id="left">0</b></div>
       <div class="stat"><span>生命</span><div class="hearts" id="hearts">♥♥♥</div></div>
-      <div class="stat"><span>倒计时</span><b id="time">60</b></div>
+      <div class="stat"><span>倒计时</span><b id="time">180</b></div>
       <div class="bar"><i id="timeBar"></i></div>
       <div class="stat"><span>最高关卡</span><b class="good" id="best">1</b></div>
     </div>
@@ -69,15 +68,15 @@
   </div>
 
   <div class="side">
-    <div class="btn primary" id="btnNext">重开本关</div>
-    <div class="btn" id="btnHint">提示一根</div>
+    <div class="btn primary" id="btnHint">提示</div>
+    <div class="btn" id="btnGuide">辅助线</div>
+    <div class="btn" id="btnNext">重开本关</div>
     <div class="card rules">
       <b>怎么玩</b><br>
-      顺着箭头方向，<b>点一下</b>或<b>划一下</b>沿轨道抽出。<br>
-      带拐点的<b>弯折箭头</b>会横插挡住别人。<br>
-      撞到就<b>弹回原位</b>并掉一格血。<br>
-      <b>★ 金色超级箭头</b>无视阻挡，带走沿途箭头。<br>
-      倒计时会按你的通关速度自动调整。
+      找<b>箭头端</b>通畅的线，点一下或划一下把它整条抽出去。<br>
+      前方碰到别的线会<b>弹回原位</b>并掉一格血。<br>
+      螺旋和折返线层层咬合，先抽外层再抽里面。<br>
+      <b>★ 金色线</b>无视阻挡，带走沿途线条。
     </div>
   </div>
 </div>
